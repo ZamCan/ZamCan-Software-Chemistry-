@@ -1,5 +1,6 @@
 """Explicit-unit scientific dispatch; no inference of missing units."""
 import math
+from zcm.temperature_units import kelvin
 from zcm.lab_reference import molarity, decay, photon_energy, dna_properties
 from zcm.lcm_guard import authorize
 UNITS={"moles":{"mol":1,"mmol":.001},"litres":{"L":1,"mL":.001},"wavelength_m":{"m":1,"nm":1e-9,"um":1e-6},"time":{"s":1,"min":60,"h":3600,"d":86400},"half_life":{"s":1,"min":60,"h":3600,"d":86400},"initial":{"1":1}}
@@ -7,6 +8,10 @@ def dispatch(intent,parameters,confirmed=False):
     gate=authorize(intent,parameters,confirmed)
     if not gate["execute"]: return gate
     try:
+        if intent=="temperature_to_kelvin":
+            t=parameters["temperature"]
+            result=kelvin(t["value"],t["unit"],parameters["kind"])
+            return {"status":"computed","result":result,"unit":"K","kind":parameters["kind"],"evidence":"deterministic calculation, not experimental evidence"}
         p={}
         for k,v in parameters.items():
             if k=="sequence":
