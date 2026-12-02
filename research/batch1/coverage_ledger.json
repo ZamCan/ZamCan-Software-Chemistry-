@@ -1,0 +1,65 @@
+{
+  "scope": "bounded CPU scientific-engineering batch; executed 2026-11-30 project session",
+  "status_legend": {
+    "implemented": "Code exists and current tests pass for described narrow conditions.",
+    "partial": "Artifact/prototype exists; broader validation or production readiness is absent.",
+    "not_started": "Not covered in this batch."
+  },
+  "implemented": {
+    "unit-aware molarity": "deterministic mol/L reference calculation with mol/mmol and L/mL input parser; tests pass.",
+    "first-order kinetics": "exact half-life remaining quantity with explicit time units; deterministic calculations and dispatch tests pass.",
+    "DNA/RNA": "unambiguous A/C/G/T or A/C/G/U sequence length, GC fraction, complement; DNA coding-strand RNA; ambiguous symbols reject.",
+    "photon spectroscopy": "E=hc/lambda, accepted m/nm/um/angstrom, SI constants; tests pass.",
+    "ideal-gas physics": "exact P=nRT/V in SI, narrowly supported mol/mmol, K, L/m3; test demonstrates conversion equivalence.",
+    "ESOL experimental-solubility estimation": "RDKit 2D descriptors; pinned Delaney CSV and measured label; scaffold-held-out evaluation, ridge weights, inference, empirical q90 diagnostic; see caveats.",
+    "LCM structured dispatch": "allow-list rule/entity-unit parser with explicit ambiguity/unsupported/safety states; actual function and HTTP API calls tested.",
+    "ZCM Lab": "portable stdlib loopback-only JSON test UI; real local HTTP endpoints tested.",
+    "LCM intent baseline": "synthetic character/word TF-IDF + logistic classification; weights, data, group split, challenge metrics saved; advisory only, not used as sole dispatcher.",
+    "portable_package": "zcm_science package, JSON LCM and ESOL weights, model training/inference scripts to be included, lock files, 19 tests, live local lab."
+  },
+  "partial_or_not_started": {
+    "ESOL license": "DeepChem repository MIT license verified. No separate data-specific license statement was discovered in CSV metadata. Review upstream rights before redistribution or commercial use. Raw CSV excluded.",
+    "ESOL generalization": "One 80/20 Bemis-Murcko scaffold-grouped split (seed 42) from only 1128 rows. No repeated scaffold folds, external benchmark, prospective assay validation, uncertainty calibration, or domain-of-applicability guarantee. ESOL output marked predicted and diagnostic q90 is not a calibrated interval.",
+    "LCM": "Synthetic data only. Held-out paraphrase grouping score is not real-world performance and has lexical leakage; independently authored synthetic challenge is small and has failures. Neural classifier baseline is exported and advisory; guarded deterministic parsing is used for dispatch, not learned entity extraction.",
+    "gas/neural": "Existing synthetic gas model artifact preserved but not used by deterministic SCM dispatcher in this batch.",
+    "vision/safety": "No visual perception or image safety analysis implemented; basic lexical safety block only; not comprehensive safety moderation.",
+    "other science domains": "Analytical lab, metrology, spectroscopy beyond photon energy, thermodynamics, kinetics beyond half-life, materials, environmental science, biology beyond sequence statistics, instruments, uncertainty propagation, clinical/biological interpretation not implemented.",
+    "old checkpoints": "Existing zcm_multitask_v1, zcm_multiscience_v5, zcm_sustained_best, zcm_gas_baseline were inspected and not modified. Historical model checkpoint V2/V4 absent from project root; V2/V4 preservation status cannot be verified.",
+    "ZCM deployment": "Local-only UI tested. Streamlit unavailable; no hosted app or external GitHub staging/push performed."
+  },
+  "checkpoint_manifest": {
+    "zcm_multitask_v1.json": {
+      "sha256": "3d603141c4f0564125e800b817e4fcbcbe0d56eb22b135b9220f748c59ac6cda",
+      "bytes": 144024,
+      "schema": 1,
+      "domain": "synthetic dimensionless formula surrogates",
+      "not_modified_in_this_batch": true
+    },
+    "zcm_multiscience_v5.json": {
+      "sha256": "7403254f767f867c373db7d87671ccddf29a25befd34d9f959ea13863389a7a5",
+      "bytes": 187563,
+      "schema": 1,
+      "domain": "synthetic normalized electrical optics enzyme decay",
+      "not_modified_in_this_batch": true
+    },
+    "zcm_sustained_best.json": {
+      "sha256": "7e4623e48e6f9e2a9e4d675c7769fb5a2be581c0650be7ae6073770513a12e65",
+      "bytes": 194254,
+      "schema": 1,
+      "domain": "synthetic dimensionless formula surrogates",
+      "not_modified_in_this_batch": true
+    },
+    "zcm_gas_baseline.json": {
+      "sha256": "26d7122320ddc19bee60238425705ba901d1021fd118e4d459ecad45354912ca",
+      "bytes": 2009,
+      "schema": 1,
+      "domain": "synthetic ideal gas log relation",
+      "not_modified_in_this_batch": true
+    }
+  },
+  "validation": {
+    "unit_tests": "19 unittest tests pass, including five live Python dispatch integrations and the ESOL inferencer; separate fresh-process checks passed; live loopback HTTP API smoke test passed.",
+    "esol_metrics": "See benchmark_metrics.json; random forest MAE about 0.656, ridge MAE about 0.870 log10(mol/L) versus median baseline about 1.496 on one held-out scaffold split.",
+    "lcm_metrics": "See benchmark_metrics.json; synthetic held-out and separate challenge results; challenge errors documented."
+  }
+}
