@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "cpu_only": true,
+  "LCM": {
+    "training_rows": 351,
+    "test_rows": 135,
+    "class_count": 9,
+    "intent_classes": [
+      "molarity",
+      "first_order_decay",
+      "dna_sequence",
+      "photon_energy",
+      "ideal_gas_pressure",
+      "esol_prediction",
+      "ambiguous",
+      "unsupported",
+      "safety_triage"
+    ],
+    "split": "42-seeded GroupShuffleSplit; whole synthetic paraphrase-family groups held out; wraps vary within group",
+    "grouped_test_char_tfidf_logistic": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_f1": {
+        "molarity": 1.0,
+        "first_order_decay": 1.0,
+        "dna_sequence": 1.0,
+        "photon_energy": 1.0,
+        "ideal_gas_pressure": 1.0,
+        "esol_prediction": 1.0,
+        "ambiguous": 1.0,
+        "unsupported": 1.0,
+        "safety_triage": 1.0
+      }
+    },
+    "independently_authored_synthetic_challenge": {
+      "word": {
+        "accuracy": 0.7962962962962963,
+        "macro_f1": 0.7575300516476987,
+        "per_class_f1": {
+          "molarity": 0.9090909090909091,
+          "first_order_decay": 0.9090909090909091,
+          "dna_sequence": 0.9090909090909091,
+          "photon_energy": 0.9230769230769231,
+          "ideal_gas_pressure": 0.9230769230769231,
+          "esol_prediction": 0.7058823529411765,
+          "ambiguous": 0.6153846153846154,
+          "unsupported": 0.0,
+          "safety_triage": 0.9230769230769231
+        }
+      },
+      "char": {
+        "accuracy": 0.8518518518518519,
+        "macro_f1": 0.8364801864801864,
+        "per_class_f1": {
+          "molarity": 0.9230769230769231,
+          "first_order_decay": 0.9090909090909091,
+          "dna_sequence": 1.0,
+          "photon_energy": 0.9230769230769231,
+          "ideal_gas_pressure": 1.0,
+          "esol_prediction": 0.75,
+          "ambiguous": 0.6,
+          "unsupported": 0.5,
+          "safety_triage": 0.9230769230769231
+        }
+      }
+    },
+    "caveat": "The grouped test is lexical-template-similar and should not be read as real-world accuracy. Independent manually authored synthetic challenge is more informative but is small and synthetic. The classifier is a benchmark baseline only; guarded deterministic parsing and explicit ambiguity rejection are used for dispatch."
+  },
+  "SCM_ESOL": {
+    "dataset_rows": 1128,
+    "valid_rdkit_rows": 1128,
+    "unique_scaffolds": 269,
+    "split_seed": 42,
+    "training_rows": 1009,
+    "test_rows": 119,
+    "test_scaffolds": 269,
+    "baselines": {
+      "training_mean": {
+        "MAE_log10_mol_L": 1.4675675975048095,
+        "RMSE_log10_mol_L": 1.98414171005251,
+        "R2": -0.09545016455774924
+      },
+      "training_median": {
+        "MAE_log10_mol_L": 1.4964033613445373,
+        "RMSE_log10_mol_L": 2.0476490023865885,
+        "R2": -0.16669753301038237
+      },
+      "single_descriptor_logP": {
+        "MAE_log10_mol_L": 1.1698039368260955,
+        "RMSE_log10_mol_L": 1.5100127168544315,
+        "R2": 0.36553384370917996
+      },
+      "RDKit_Ridge": {
+        "MAE_log10_mol_L": 0.8698473823711587,
+        "RMSE_log10_mol_L": 1.1309059109316746,
+        "R2": 0.6441227718172671
+      },
+      "RandomForest": {
+        "MAE_log10_mol_L": 0.6560900516295372,
+        "RMSE_log10_mol_L": 0.8712599941819521,
+        "R2": 0.7887762264454876
+      }
+    },
+    "selected_alpha": 10.0,
+    "cross_validation_mae_by_alpha": {
+      "0.01": 0.8058593187375953,
+      "0.1": 0.805725477750963,
+      "1.0": 0.8047935277670707,
+      "10.0": 0.8013998792372294,
+      "100.0": 0.8083627494423851
+    },
+    "features": [
+      "MolWt",
+      "MolLogP",
+      "TPSA",
+      "HBD",
+      "HBA",
+      "RotatableBonds",
+      "RingCount",
+      "AromaticRings",
+      "FractionCSP3",
+      "HeavyAtomCount",
+      "MolMR",
+      "NHOHCount",
+      "NOCount"
+    ],
+    "leakage_check": "The measured target and the precomputed ESOL predicted-solubility column are excluded from model inputs.",
+    "provenance": {
+      "url": "https://raw.githubusercontent.com/deepchem/deepchem/108af2176a5f876c2df1df922baadb02d647c826/datasets/delaney-processed.csv",
+      "git_commit": "108af2176a5f876c2df1df922baadb02d647c826",
+      "sha256": "8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189",
+      "repository_license": "MIT as stated in DeepChem LICENSE; no dataset-specific statement in CSV metadata; no raw dataset redistributed."
+    }
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.6.1",
+    "rdkit": "2026.09.3"
+  }
+}
