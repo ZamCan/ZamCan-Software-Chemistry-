@@ -10,7 +10,7 @@ class Queue:
     def enqueue(self, key):
         self.db.execute("INSERT OR IGNORE INTO jobs VALUES (?, 'pending', NULL, NULL)", (key,))
     def claim(self, lease=300):
-        if not 0 < lease < 86400: raise ValueError('invalid lease')
+        if isinstance(lease,bool) or not 0 < lease < 86400: raise ValueError('invalid lease')
         self.db.execute('BEGIN IMMEDIATE')
         try:
             self.db.execute("UPDATE jobs SET state='uncertain' WHERE state='running' AND deadline<=?", (time.time(),))
@@ -20,7 +20,11 @@ class Queue:
             token=uuid.uuid4().hex
             self.db.execute("UPDATE jobs SET state='running', token=?, deadline=? WHERE id=?", (token,time.time()+lease,row[0]))
             return row[0],token
-        finally: self.db.execute('COMMIT')
+        except BaseException:
+            self.db.execute('ROLLBACK')
+            raise
+        finally:
+            if self.db.in_transaction: self.db.execute('COMMIT')
     def renew(self,key,token,lease=300):
         if isinstance(lease,bool) or not 0 < lease < 86400:
             raise ValueError('invalid lease')
