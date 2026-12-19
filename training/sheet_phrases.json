@@ -1,0 +1,38 @@
+{
+ "preliminary": [
+ "blue powder|crystal appearance|texture of solid|white granules|solid sample colour|damp crystals|record colour|blue solid|powder texture|describe appearance",
+ "report colour of the powder|damp solid|blue crystals|initial appearance|texture and colour"
+ ],
+ "flame": [
+ "flame test|golden yellow flame|flame colour|brick red flame|lilac flame|orange sparks|flame observation|blue green flame|record sparks|crimson flame",
+ "my flame was blue green|flame looks yellow|observed sparks|no clear flame|flame test report"
+ ],
+ "water": [
+ "water solubility|water insoluble|dissolves in water|cold water|hot water|partly soluble|solubility|water solution|colour of solution|sample dissolved in water",
+ "record solubility in water|hot water result|insoluble sample|was soluble|cold water observation"
+ ],
+ "hydroxide": [
+ "naoh precipitate|excess sodium hydroxide|naoh excess|initial hydroxide|white solid in naoh|caustic soda|hydroxide test|add naoh observation|sodium hydroxide result|blue hydroxide",
+ "naoh result blue|hydroxide excess cleared|report hydroxide|caustic soda observation|precipitate from naoh"
+ ],
+ "ammonia": [
+ "aqueous ammonia|excess ammonia|ammonia precipitate|ammonia test|aqueous nh|nh excess|deep blue ammonia|ammonia initial result|solid in ammonia|blue in nh",
+ "ammonia turned deep blue|my nh3 observation|ammonia excess result|ammonia solution|record ammonia"
+ ],
+ "cation": [
+ "positive ion|cation test|ferrous check|ferric observation|iron test|lead check|ammonium record|calcium oxalate|thiocyanate|identify cations",
+ "which cation|check for lead|iron result|positive ion result|ammonium test"
+ ],
+ "anion": [
+ "negative ion|anion test|acidified barium|silver test|chloride observation|brown ring|nitrate test|sulfate check|carbonate result|limewater|sulphate|magnesium sulfate|silver precipitate|bromide|iodide|anions",
+ "record negative ion|anion result|barium precipitate|silver chloride observation|nitrate ring"
+ ],
+ "titre": [
+ "burette reading|titration readings|mean titre|titre volume|rough titre|concordant titres|volumetric analysis|buret|initial burette|molarity calculation|titrant volume|analyte volume",
+ "report burette readings|titration mean|my titre|volumetric calculation|concordant reading"
+ ],
+ "physics": [
+ "pendulum experiment|refractive index|ray angles|angle of incidence|angle of refraction|oscillations|period of pendulum|graph slope|graph gradient|physics practical",
+ "pendulum period|measure refraction|report incidence|gradient from graph|physics angles"
+ ]
+}

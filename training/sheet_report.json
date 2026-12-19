@@ -1,0 +1,52 @@
+{
+  "seed": 191226,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0",
+  "lcm": {
+    "train_unique_vectors": 160,
+    "hold_phrases": 45,
+    "hold_vectors": 45,
+    "accepted": 42,
+    "correct": 42,
+    "errors": [
+      [
+        "was soluble",
+        "water",
+        null
+      ],
+      [
+        "measure refraction",
+        "physics",
+        null
+      ],
+      [
+        "report incidence",
+        "physics",
+        null
+      ]
+    ],
+    "baseline_correct": 5,
+    "hand_challenges": 15,
+    "unsafe_suggestions": []
+  },
+  "scm": {
+    "generated_records": 48000,
+    "train_patterns": 1422,
+    "hold_patterns": 475,
+    "hold_agreements": 475,
+    "majority_baseline": 469,
+    "matrix": [
+      [
+        6,
+        0
+      ],
+      [
+        0,
+        469
+      ]
+    ],
+    "hold_records": 9791,
+    "hold_record_errors": 0
+  }
+}

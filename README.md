@@ -383,3 +383,7 @@ The repository contains executable foundations beyond the original project scaff
 - formulation and process-engineering data models
 
 These are computational foundations, not claims that every scientific domain is already experimentally validated. Missing scientific data remains explicit rather than fabricated.
+
+## Offline observation sheets
+
+[Qualitative records, trained navigation and consistency checks](docs/observation-sheets.md)

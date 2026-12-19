@@ -18,3 +18,7 @@ addopts = "--import-mode=importlib"
 
 [project.scripts]
 zcm = "zcm.cli:main"
+
+[tool.setuptools.package-data]
+scm = ["sheet_catalog.json", "sheet_network.json"]
+lcm = ["sheet_network.json"]

@@ -1,0 +1,712 @@
+{
+  "version": "2026.12.19-1",
+  "sources": {
+    "TZ": "https://www.necta.go.tz/publications/Approved%20Exam%20Guides/QUALITATIVE_ANALYSIS_FOR_CSEE.pdf",
+    "INT": "https://www.cambridgeinternational.org/images/415933-2020-specimen-paper-5.pdf#page=9"
+  },
+  "ions": {
+    "Cu": "Cu²⁺",
+    "Pb": "Pb²⁺",
+    "Zn": "Zn²⁺",
+    "Ca": "Ca²⁺",
+    "Fe2": "Fe²⁺",
+    "Fe3": "Fe³⁺",
+    "Na": "Na⁺",
+    "NH4": "NH₄⁺",
+    "Cl": "Cl⁻",
+    "SO4": "SO₄²⁻",
+    "CO3": "CO₃²⁻",
+    "HCO3": "HCO₃⁻",
+    "NO3": "NO₃⁻",
+    "Al": "Al³⁺",
+    "Cr": "Cr³⁺",
+    "K": "K⁺",
+    "Li": "Li⁺",
+    "I": "I⁻",
+    "Br": "Br⁻",
+    "SO3": "SO₃²⁻"
+  },
+  "extension": [
+    "Al",
+    "Cr",
+    "K",
+    "Li",
+    "I",
+    "Br",
+    "SO3"
+  ],
+  "sections": [
+    "Preliminary",
+    "Cations",
+    "Anions"
+  ],
+  "stages": [
+    {
+      "id": "appearance",
+      "title": "Solid colour",
+      "section": 0,
+      "axis": "cation",
+      "group": "visual",
+      "source": "TZ",
+      "hint": true,
+      "options": {
+        "blue": [
+          "Blue",
+          [
+            "Cu"
+          ]
+        ],
+        "green": [
+          "Green",
+          [
+            "Cu",
+            "Fe2",
+            "Cr"
+          ]
+        ],
+        "pale": [
+          "Pale green",
+          [
+            "Fe2"
+          ]
+        ],
+        "brown": [
+          "Yellow-brown",
+          [
+            "Fe3"
+          ]
+        ],
+        "white": [
+          "White or colourless",
+          []
+        ]
+      }
+    },
+    {
+      "id": "texture",
+      "title": "Physical form",
+      "section": 0,
+      "axis": "note",
+      "group": "visual",
+      "source": "TZ",
+      "hint": false,
+      "options": {
+        "powder": [
+          "Fine powder",
+          []
+        ],
+        "crystals": [
+          "Crystals",
+          []
+        ],
+        "granules": [
+          "Granules",
+          []
+        ],
+        "damp": [
+          "Damp solid",
+          []
+        ]
+      }
+    },
+    {
+      "id": "flame",
+      "title": "Flame colour",
+      "section": 0,
+      "axis": "cation",
+      "group": "flame",
+      "source": "TZ+INT",
+      "hint": false,
+      "options": {
+        "blue_green": [
+          "Blue-green",
+          [
+            "Cu"
+          ]
+        ],
+        "yellow": [
+          "Golden yellow",
+          [
+            "Na"
+          ]
+        ],
+        "brick_red": [
+          "Brick red",
+          [
+            "Ca"
+          ]
+        ],
+        "pale_blue": [
+          "Blue-white",
+          [
+            "Pb"
+          ]
+        ],
+        "sparks": [
+          "Orange sparks",
+          [
+            "Fe2",
+            "Fe3"
+          ]
+        ],
+        "none": [
+          "No definite colour",
+          []
+        ],
+        "lilac": [
+          "Lilac",
+          [
+            "K"
+          ]
+        ],
+        "crimson": [
+          "Crimson",
+          [
+            "Li"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "residue",
+      "title": "Recorded residue",
+      "section": 0,
+      "axis": "cation",
+      "group": "residue",
+      "source": "TZ",
+      "hint": true,
+      "options": {
+        "yellow": [
+          "Yellow when hot, white when cool",
+          [
+            "Zn"
+          ]
+        ],
+        "red": [
+          "Red-brown when hot, yellow when cool",
+          [
+            "Pb"
+          ]
+        ],
+        "black": [
+          "Black",
+          [
+            "Cu"
+          ]
+        ],
+        "brown": [
+          "Red-brown",
+          [
+            "Fe2",
+            "Fe3"
+          ]
+        ],
+        "white": [
+          "White",
+          []
+        ]
+      }
+    },
+    {
+      "id": "solubility",
+      "title": "Water solubility",
+      "section": 0,
+      "axis": "note",
+      "group": "water",
+      "source": "TZ",
+      "hint": false,
+      "options": {
+        "soluble": [
+          "Soluble in cold water",
+          []
+        ],
+        "hot": [
+          "Soluble only when hot",
+          []
+        ],
+        "partial": [
+          "Partly soluble",
+          []
+        ],
+        "insoluble": [
+          "Insoluble",
+          []
+        ]
+      }
+    },
+    {
+      "id": "solution",
+      "title": "Solution colour",
+      "section": 0,
+      "axis": "cation",
+      "group": "visual",
+      "source": "TZ",
+      "hint": true,
+      "options": {
+        "blue": [
+          "Blue",
+          [
+            "Cu"
+          ]
+        ],
+        "green": [
+          "Green",
+          [
+            "Cu",
+            "Fe2",
+            "Cr"
+          ]
+        ],
+        "pale": [
+          "Pale green",
+          [
+            "Fe2"
+          ]
+        ],
+        "brown": [
+          "Yellow-brown",
+          [
+            "Fe3"
+          ]
+        ],
+        "clear": [
+          "Colourless",
+          []
+        ]
+      }
+    },
+    {
+      "id": "gas",
+      "title": "Recorded gas observation",
+      "section": 0,
+      "axis": "anion",
+      "group": "gas",
+      "source": "TZ",
+      "hint": true,
+      "options": {
+        "effervescence": [
+          "Bubbles only",
+          []
+        ],
+        "milky": [
+          "Carbon dioxide indicated by milky limewater",
+          [
+            "CO3",
+            "HCO3"
+          ]
+        ],
+        "none": [
+          "No visible change",
+          []
+        ]
+      }
+    },
+    {
+      "id": "hydroxide",
+      "title": "NaOH • initial",
+      "section": 1,
+      "axis": "cation",
+      "group": "hydroxide",
+      "source": "TZ+INT",
+      "hint": false,
+      "options": {
+        "white": [
+          "White precipitate",
+          [
+            "Pb",
+            "Zn",
+            "Ca",
+            "Al"
+          ]
+        ],
+        "blue": [
+          "Blue precipitate",
+          [
+            "Cu"
+          ]
+        ],
+        "green": [
+          "Green precipitate",
+          [
+            "Fe2",
+            "Cr"
+          ]
+        ],
+        "brown": [
+          "Red-brown precipitate",
+          [
+            "Fe3"
+          ]
+        ],
+        "none": [
+          "No precipitate",
+          []
+        ]
+      }
+    },
+    {
+      "id": "hydroxide_excess",
+      "title": "NaOH • excess",
+      "section": 1,
+      "axis": "cation",
+      "group": "hydroxide",
+      "source": "TZ+INT",
+      "hint": false,
+      "options": {
+        "clear": [
+          "White precipitate cleared",
+          [
+            "Zn",
+            "Pb",
+            "Al"
+          ]
+        ],
+        "white": [
+          "White precipitate remained",
+          [
+            "Ca"
+          ]
+        ],
+        "blue": [
+          "Blue precipitate remained",
+          [
+            "Cu"
+          ]
+        ],
+        "green": [
+          "Green solid remained or browned",
+          [
+            "Fe2"
+          ]
+        ],
+        "brown": [
+          "Red-brown solid remained",
+          [
+            "Fe3"
+          ]
+        ],
+        "dissolved": [
+          "Green precipitate dissolved",
+          [
+            "Cr"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ammonia",
+      "title": "Aqueous ammonia • initial",
+      "section": 1,
+      "axis": "cation",
+      "group": "ammonia",
+      "source": "TZ+INT",
+      "hint": false,
+      "options": {
+        "blue": [
+          "Pale blue precipitate",
+          [
+            "Cu"
+          ]
+        ],
+        "white": [
+          "White precipitate",
+          [
+            "Zn",
+            "Pb",
+            "Al",
+            "Ca"
+          ]
+        ],
+        "green": [
+          "Green or grey-green precipitate",
+          [
+            "Fe2",
+            "Cr"
+          ]
+        ],
+        "brown": [
+          "Red-brown precipitate",
+          [
+            "Fe3"
+          ]
+        ],
+        "none": [
+          "No precipitate",
+          []
+        ]
+      }
+    },
+    {
+      "id": "ammonia_excess",
+      "title": "Aqueous ammonia • excess",
+      "section": 1,
+      "axis": "cation",
+      "group": "ammonia",
+      "source": "TZ+INT",
+      "hint": false,
+      "options": {
+        "deep_blue": [
+          "Blue solid cleared to dark blue",
+          [
+            "Cu"
+          ]
+        ],
+        "white": [
+          "White precipitate remained",
+          [
+            "Pb",
+            "Al",
+            "Ca"
+          ]
+        ],
+        "clear": [
+          "White solid cleared to colourless",
+          [
+            "Zn"
+          ]
+        ],
+        "green": [
+          "Green or grey-green solid remained",
+          [
+            "Fe2",
+            "Cr"
+          ]
+        ],
+        "brown": [
+          "Red-brown solid remained",
+          [
+            "Fe3"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ammonium",
+      "title": "Ammonium check",
+      "section": 1,
+      "axis": "cation",
+      "group": "ammonium",
+      "source": "TZ",
+      "hint": false,
+      "options": {
+        "alkaline": [
+          "Alkaline gas recorded in ammonium test",
+          [
+            "NH4"
+          ]
+        ],
+        "none": [
+          "No visible change",
+          []
+        ]
+      }
+    },
+    {
+      "id": "calcium",
+      "title": "Oxalate check for calcium",
+      "section": 1,
+      "axis": "cation",
+      "group": "oxalate",
+      "source": "TZ",
+      "hint": false,
+      "options": {
+        "white": [
+          "White precipitate",
+          [
+            "Ca"
+          ]
+        ],
+        "none": [
+          "No precipitate",
+          []
+        ]
+      }
+    },
+    {
+      "id": "lead",
+      "title": "Iodide check for lead",
+      "section": 1,
+      "axis": "cation",
+      "group": "iodide",
+      "source": "TZ",
+      "hint": false,
+      "options": {
+        "yellow": [
+          "Yellow precipitate",
+          [
+            "Pb"
+          ]
+        ],
+        "none": [
+          "No precipitate",
+          []
+        ]
+      }
+    },
+    {
+      "id": "ferrous",
+      "title": "Iron(II) • ferricyanide check",
+      "section": 1,
+      "axis": "cation",
+      "group": "ferricyanide",
+      "source": "TZ",
+      "hint": false,
+      "options": {
+        "blue": [
+          "Deep blue precipitate",
+          [
+            "Fe2"
+          ]
+        ],
+        "none": [
+          "No visible change",
+          []
+        ]
+      }
+    },
+    {
+      "id": "ferric",
+      "title": "Iron(III) • thiocyanate check",
+      "section": 1,
+      "axis": "cation",
+      "group": "thiocyanate",
+      "source": "TZ",
+      "hint": false,
+      "options": {
+        "red": [
+          "Deep red solution",
+          [
+            "Fe3"
+          ]
+        ],
+        "none": [
+          "No visible change",
+          []
+        ]
+      }
+    },
+    {
+      "id": "silver",
+      "title": "Acidified silver test",
+      "section": 2,
+      "axis": "anion",
+      "group": "silver",
+      "source": "TZ+INT",
+      "hint": false,
+      "options": {
+        "white": [
+          "White precipitate",
+          [
+            "Cl"
+          ]
+        ],
+        "cream": [
+          "Cream precipitate",
+          [
+            "Br"
+          ]
+        ],
+        "yellow": [
+          "Yellow precipitate",
+          [
+            "I"
+          ]
+        ],
+        "none": [
+          "No precipitate",
+          []
+        ]
+      }
+    },
+    {
+      "id": "barium",
+      "title": "Acidified barium test",
+      "section": 2,
+      "axis": "anion",
+      "group": "barium",
+      "source": "TZ+INT",
+      "hint": false,
+      "options": {
+        "white": [
+          "Persistent white precipitate",
+          [
+            "SO4"
+          ]
+        ],
+        "none": [
+          "No precipitate",
+          []
+        ]
+      }
+    },
+    {
+      "id": "nitrate",
+      "title": "Nitrate • ring test record",
+      "section": 2,
+      "axis": "anion",
+      "group": "nitrate",
+      "source": "TZ",
+      "hint": false,
+      "options": {
+        "ring": [
+          "Brown ring at boundary",
+          [
+            "NO3"
+          ]
+        ],
+        "none": [
+          "No ring",
+          []
+        ]
+      }
+    },
+    {
+      "id": "magnesium",
+      "title": "Magnesium sulfate check",
+      "section": 2,
+      "axis": "anion",
+      "group": "magnesium",
+      "source": "TZ",
+      "hint": false,
+      "options": {
+        "cold": [
+          "White solid before warming",
+          [
+            "CO3"
+          ]
+        ],
+        "warm": [
+          "White solid only after warming",
+          [
+            "HCO3"
+          ]
+        ],
+        "none": [
+          "No precipitate",
+          []
+        ]
+      }
+    },
+    {
+      "id": "sulfite",
+      "title": "Sulfite • permanganate indicator",
+      "section": 2,
+      "axis": "anion",
+      "group": "sulfite",
+      "source": "INT",
+      "hint": false,
+      "options": {
+        "colourless": [
+          "Purple indicator lost its colour",
+          [
+            "SO3"
+          ]
+        ],
+        "none": [
+          "No visible change",
+          []
+        ]
+      }
+    }
+  ]
+}

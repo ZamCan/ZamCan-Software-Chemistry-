@@ -11,3 +11,8 @@ class Runtime:
         return {"api_version":self.api_version,"facts":self.memory.recall(topic)}
     def close(self):
         self.memory.db.close()
+
+    def qualitative_sheet(self, observations, *, extended=False, query=None):
+        from zcm.lab_sheet import assess_sheet
+        return {"api_version": self.api_version,
+                **assess_sheet(observations, extended=extended, query=query)}
