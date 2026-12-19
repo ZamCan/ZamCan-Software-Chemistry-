@@ -15,6 +15,7 @@ include = ["scm*", "lcm*", "zcm*", "knowledge*"]
 
 [tool.pytest.ini_options]
 addopts = "--import-mode=importlib"
+pythonpath = ["research/runtime"]
 
 [project.scripts]
 zcm = "zcm.cli:main"
