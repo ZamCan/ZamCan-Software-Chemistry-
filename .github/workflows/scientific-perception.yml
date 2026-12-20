@@ -1,0 +1,30 @@
+name: Scientific perception validation
+on:
+  push:
+    paths:
+      - 'scm/perception.py'
+      - 'zcm/perception_mcp.py'
+      - 'zcm/sdk.py'
+      - 'zcm/cli.py'
+      - 'tests/test_scientific_perception.py'
+      - 'tests/test_perception_mcp.py'
+      - 'pyproject.toml'
+      - '.github/workflows/scientific-perception.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-perception:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e '.[perception-mcp]' pytest
+      - run: python -m unittest discover -s tests -p 'test_*perception*.py' -v
+      - run: python -m pytest -q
