@@ -2,12 +2,11 @@ name: Scientific perception validation
 on:
   push:
     paths:
-      - 'scm/perception.py'
-      - 'zcm/perception_mcp.py'
+      - 'scm/perception*.py'
+      - 'zcm/perception*.py'
       - 'zcm/sdk.py'
       - 'zcm/cli.py'
-      - 'tests/test_scientific_perception.py'
-      - 'tests/test_perception_mcp.py'
+      - 'tests/test_*perception*.py'
       - 'pyproject.toml'
       - '.github/workflows/scientific-perception.yml'
   pull_request:
