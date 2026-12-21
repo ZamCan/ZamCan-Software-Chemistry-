@@ -55,6 +55,11 @@ class IntakeTests(unittest.TestCase):
                 self.records.append(dict(path=p.name,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),label=label,specimen_id=f"g{n}",session_id=f"s{n}",device_id="heldout" if split=="test" else "dev",rights_reference="fixture",ground_truth_reference="fixture",data_kind="real",split=split))
     def test_pilot_gate(self):
         self.assertEqual(preflight(self.root,self.records)["images"],16)
+    def test_single_frame_jpeg(self):
+        p=self.root/"camera.jpg"
+        Image.new("RGB",(16,16),(220,30,90)).save(p)
+        self.records[0].update(path=p.name,sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+        self.assertEqual(preflight(self.root,self.records)["images"],16)
     def test_leakage(self):
         self.records[-1]["session_id"]=self.records[0]["session_id"]
         with self.assertRaisesRegex(ValueError,"leakage"): preflight(self.root,self.records)
