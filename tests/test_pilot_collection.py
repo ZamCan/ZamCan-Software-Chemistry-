@@ -1,6 +1,7 @@
 import tempfile
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 from zcm import pilot_collection as pc
 from zcm import calibration_session as cs
 try:
@@ -29,12 +30,16 @@ class CollectionTests(unittest.TestCase):
                     ground_truth_reference="fixture",authorized=True)
         params.update(overrides)
         return pc.add(self.root,source,**params)
-    def test_frozen_training_and_tamper(self):
+    def populate(self):
         n=0
         for split,labels in (("train",["red","red","blue","blue"]),("validation",["red","red","blue","blue",None,None]),("test",["red","red","blue","blue",None,None])):
             for label in labels:
                 self.record(n,label,split)
                 n+=1
+        return n
+
+    def test_frozen_training_and_tamper(self):
+        n = self.populate()
         self.assertEqual(pc.freeze(self.root)["status"],"pilot_frozen")
         self.assertEqual(pc.train(self.root,authorized=True)["status"],"experimental_pilot_candidate")
         with self.assertRaisesRegex(ValueError,"frozen"):
@@ -44,6 +49,50 @@ class CollectionTests(unittest.TestCase):
         pc.atomic_json(self.root/"plan.json",plan)
         with self.assertRaisesRegex(ValueError,"mismatch"):
             pc.train(self.root,authorized=True)
+    def test_final_evaluation_is_replayed_and_integrity_checked(self):
+        self.populate()
+        pc.freeze(self.root)
+        report = pc.train(self.root, authorized=True)
+        self.assertEqual(report["evaluation_source"], "first_evaluation")
+        with patch.object(pc, "run_pilot", side_effect=AssertionError("retested")):
+            replay = pc.train(self.root, authorized=True)
+        self.assertEqual(replay["evaluation_source"], "saved_report")
+        self.assertEqual(replay["test"], report["test"])
+        with self.assertRaises(PermissionError):
+            pc.train(self.root, authorized=False)
+        path = self.root / "evaluation.json"
+        receipt = pc.read_json(path)
+        receipt["report"]["test"]["unknown"]["accepted"] = 100
+        pc.atomic_json(path, receipt)
+        with self.assertRaisesRegex(ValueError, "report changed"):
+            pc.train(self.root, authorized=True)
+
+    def test_interruption_during_test_cannot_silently_reopen_holdout(self):
+        self.populate()
+        pc.freeze(self.root)
+        with patch("zcm.real_data_train.recognize_image", side_effect=RuntimeError("interrupted")):
+            with self.assertRaisesRegex(RuntimeError, "interrupted"):
+                pc.train(self.root, authorized=True)
+        with self.assertRaisesRegex(ValueError, "Interrupted final evaluation"):
+            pc.train(self.root, authorized=True)
+
+    def test_plan_verified_before_freezing(self):
+        self.populate()
+        path = self.root / "index.json"
+        index = pc.read_json(path)
+        index["records"][-1]["manifest"]["device_id"] = "unplanned"
+        pc.atomic_json(path, index)
+        with self.assertRaisesRegex(ValueError, "not assigned"):
+            pc.freeze(self.root)
+        self.assertFalse((self.root / "frozen.json").exists())
+
+    def test_device_and_specimen_aliases(self):
+        with self.assertRaisesRegex(ValueError, "distinct"):
+            pc.init(self.base / "alias", ["red","blue"], ["camera"], ["ＣＡＭＥＲＡ"])
+        self.record(0, "red", "train")
+        with self.assertRaisesRegex(ValueError, "another split"):
+            self.record(1, "red", "validation", specimen_id="SPECIMEN0")
+
     def test_authorization_and_group_isolation(self):
         with self.assertRaises(PermissionError):
             self.record(0,"red","train",authorized=False)

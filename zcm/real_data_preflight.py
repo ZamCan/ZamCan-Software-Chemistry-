@@ -8,6 +8,7 @@ import argparse
 import hashlib
 import json
 import re
+import unicodedata
 from pathlib import Path
 
 FIELDS = {"path", "sha256", "label", "specimen_id", "session_id", "device_id",
@@ -21,6 +22,17 @@ def _text(value, field):
     if not isinstance(value, str) or not value.strip() or len(value) > 256:
         raise ValueError(f"Invalid {field}")
     return value.strip()
+
+
+def group_key(value, field):
+    """Compare aliases consistently without changing the operator's display ID."""
+    value = unicodedata.normalize("NFKC", _text(value, field)).casefold()
+    if any(unicodedata.category(c).startswith("C") for c in value):
+        raise ValueError(f"Invalid {field}")
+    key = " ".join(value.split())
+    if not key:
+        raise ValueError(f"Invalid {field}")
+    return key
 
 
 def preflight(root, records):
@@ -42,9 +54,9 @@ def preflight(root, records):
         label = None if row["label"] is None else _text(row["label"], "label").casefold()
         if label is None and split == "train":
             raise ValueError("Unknown specimens are held out")
-        group = _text(row["specimen_id"], "specimen_id")
-        session = _text(row["session_id"], "session_id")
-        device = _text(row["device_id"], "device_id")
+        group = group_key(row["specimen_id"], "specimen_id")
+        session = group_key(row["session_id"], "session_id")
+        device = group_key(row["device_id"], "device_id")
         _text(row["rights_reference"], "rights_reference")
         _text(row["ground_truth_reference"], "ground_truth_reference")
         for value, seen in ((group, groups), (session, sessions)):
@@ -93,8 +105,8 @@ def preflight(root, records):
             raise ValueError("Each class requires at least two independent specimens in every split")
         if split != "train" and len(unknown[split]) < 2:
             raise ValueError("Validation and test require two independent unknown specimens each")
-    if not devices["test"] - (devices["train"] | devices["validation"]):
-        raise ValueError("Independent test requires at least one held-out acquisition device")
+    if devices["test"] & (devices["train"] | devices["validation"]):
+        raise ValueError("Test records require held-out devices separate from training and validation")
     return {"status": "intake_passed", "images": len(records), "labels": sorted(labels),
             "independent_groups": {s: sum(map(len, buckets[s].values())) + len(unknown[s]) for s in SPLITS},
             "device_counts": {s: len(devices[s]) for s in SPLITS},

@@ -15,7 +15,7 @@ import os
 from pathlib import Path
 import tempfile
 
-from zcm.real_data_preflight import preflight, SPLITS
+from zcm.real_data_preflight import preflight, SPLITS, group_key
 from zcm.real_data_train import run_pilot, MAX_PILOT_RECORDS, MAX_TOTAL_BYTES
 
 MAX_SOURCE_BYTES = 40_000_000
@@ -70,12 +70,34 @@ def token(value, name):
     return value.strip()
 
 
+def _device_groups(dev, holdout):
+    groups = [{group_key(x, "device_id") for x in bucket} for bucket in (dev, holdout)]
+    if (not all(groups) or groups[0] & groups[1] or
+            len(groups[0]) != len(dev) or len(groups[1]) != len(holdout)):
+        raise ValueError("Require distinct development and test devices")
+    return groups
+
+
+def _check_plan(plan, manifest):
+    dev, test = _device_groups(plan["development_devices"], plan["test_devices"])
+    labels = set()
+    for row in manifest:
+        allowed = test if row["split"] == "test" else dev
+        if group_key(row["device_id"], "device_id") not in allowed:
+            raise ValueError("Device not assigned to this split in collection plan")
+        if row["label"] is not None:
+            labels.add(row["label"])
+    if sorted(labels) != plan["labels"]:
+        raise ValueError("Dataset does not cover every planned class")
+
+
 def init(root, labels, development_devices, test_devices, *, max_distance=.12, min_margin=.04):
     root = Path(root)
     known = sorted({token(x,"label").casefold() for x in labels})
     dev = sorted({token(x,"development device") for x in development_devices})
     holdout = sorted({token(x,"test device") for x in test_devices})
-    if not 2 <= len(known) <= 16 or not dev or not holdout or set(dev)&set(holdout):
+    _device_groups(dev, holdout)
+    if not 2 <= len(known) <= 16:
         raise ValueError("Require 2–16 labels, distinct development and test devices")
     if not all(type(v) in (int,float) and math.isfinite(v) and 0.001<=v<=1 for v in (max_distance,min_margin)):
         raise ValueError("Pilot thresholds must be within [0.001, 1]")
@@ -123,11 +145,15 @@ def add(root, source, *, label, split, specimen_id, session_id, device_id,
         allowed=plan["test_devices"] if split=="test" else plan["development_devices"]
         if device_id not in allowed:
             raise ValueError("Device not assigned to this split")
+        group = group_key(specimen_id, "specimen_id")
+        session = group_key(session_id, "session_id")
         for entry in records:
             row=entry["manifest"]
-            if (row["specimen_id"]==specimen_id or row["session_id"]==session_id) and row["split"]!=split:
+            same_specimen = group_key(row["specimen_id"], "specimen_id") == group
+            same_session = group_key(row["session_id"], "session_id") == session
+            if (same_specimen or same_session) and row["split"]!=split:
                 raise ValueError("Specimen/session belongs to another split")
-            if row["specimen_id"]==specimen_id and row["label"]!=label:
+            if same_specimen and row["label"]!=label:
                 raise ValueError("Specimen label conflict")
         # Preserve digest of original, but only write a sanitized training derivative.
         from PIL import Image, ImageOps
@@ -179,8 +205,7 @@ def freeze(root):
             raise ValueError("Collection already frozen")
         manifest=[e["manifest"] for e in index["records"]]
         report=preflight(root,manifest)
-        if report["labels"]!=plan["labels"]:
-            raise ValueError("Dataset does not cover every planned class")
+        _check_plan(plan, manifest)
         # This detects accidental local changes; it is not an independently secured timestamp.
         atomic_json(root/"manifest.json",manifest)
         atomic_json(root/"frozen.json",{"plan_sha256":fingerprint(plan),
@@ -198,7 +223,34 @@ def train(root, *, authorized):
         expected={"plan_sha256":fingerprint(plan),"manifest_sha256":fingerprint(manifest),"index_sha256":fingerprint(index)}
         if read_json(root/"frozen.json")!=expected:
             raise ValueError("Frozen experiment metadata changed")
-        return run_pilot(root,manifest,max_distance=plan["max_distance"],min_margin=plan["min_margin"])
+        if manifest != [entry["manifest"] for entry in index["records"]]:
+            raise ValueError("Manifest and collection index disagree")
+        _check_plan(plan, manifest)
+        receipt = root / "evaluation.json"
+        if receipt.exists():
+            prior = read_json(receipt)
+            if prior.get("experiment") != expected:
+                raise ValueError("Evaluation receipt belongs to another experiment")
+            if prior.get("state") != "completed":
+                raise ValueError("Interrupted final evaluation. Retire this holdout before a new evaluation.")
+            report = prior["report"]
+            if prior.get("report_sha256") != fingerprint(report):
+                raise ValueError("Evaluation report changed")
+            # Verify current files before replaying a saved report.
+            preflight(root, manifest)
+            return {**report, "evaluation_source": "saved_report"}
+
+        def begin_evaluation():
+            # Reserve this holdout only after fitting and validation have succeeded.
+            atomic_json(receipt, {"state": "started", "experiment": expected})
+
+        report = run_pilot(root, manifest, max_distance=plan["max_distance"],
+                           min_margin=plan["min_margin"], before_test=begin_evaluation)
+        if report["test"] is not None:
+            atomic_json(receipt, {"state": "completed", "experiment": expected,
+                                 "report_sha256": fingerprint(report), "report": report})
+            return {**report, "evaluation_source": "first_evaluation"}
+        return report
 
 
 def main(argv=None):

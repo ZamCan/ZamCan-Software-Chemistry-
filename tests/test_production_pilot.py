@@ -72,6 +72,26 @@ class IntakeTests(unittest.TestCase):
     def test_held_out_device_required(self):
         for row in self.records: row["device_id"]="dev"
         with self.assertRaisesRegex(ValueError,"held-out"): preflight(self.root,self.records)
+    def test_mixed_test_devices_rejected(self):
+        for device in ("dev", " DEv ", "Ｄｅｖ"):
+            self.records[-1]["device_id"] = device
+            with self.subTest(device=device), self.assertRaisesRegex(ValueError, "held-out"):
+                preflight(self.root, self.records)
+
+    def test_group_alias_does_not_inflate_sample_size(self):
+        self.records[1]["specimen_id"] = "Ｇ0 "
+        with self.assertRaisesRegex(ValueError, "independent specimens"):
+            preflight(self.root, self.records)
+
+    def test_session_leakage_and_invisible_ids(self):
+        self.records[0]["session_id"] = "Q  A"
+        self.records[7]["session_id"] = "q a"
+        with self.assertRaisesRegex(ValueError, "leakage"):
+            preflight(self.root, self.records)
+        self.records[7]["session_id"] = "q\u200ba"
+        with self.assertRaisesRegex(ValueError, "session_id"):
+            preflight(self.root, self.records)
+
     def test_escape(self):
         self.records[0]["path"]="../secret.png"
         with self.assertRaisesRegex(ValueError,"contained"): preflight(self.root,self.records)

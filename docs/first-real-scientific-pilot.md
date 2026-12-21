@@ -97,3 +97,31 @@ worst guarded error, repeatability and rejection rate. An incomplete session
 cannot finalize, and finalized sessions cannot accept new trials via the
 tool. Results are only against the declared pilot protocol; no full
 uncertainty budget or traceable calibration certificate is generated.
+
+## Protect the final evaluation
+
+Use separate phones for development and final testing. Every final test phone
+must be absent from training and validation. The manifest reader compares
+device, specimen and session identifiers after Unicode NFKC normalisation,
+case folding and whitespace folding. Keep the exact planned device spelling
+when adding captures. Assign one stable ID per actual item and record the
+mapping privately. The software cannot verify that two different IDs really
+represent different objects or phones.
+
+The collection command checks the assigned devices again at freeze and
+before evaluation. After successful validation, it writes a private
+`evaluation.json` before making the first test prediction. A completed
+evaluation saves the outcome, including failed tests. Calling train again
+verifies the files and returns the saved report with
+`evaluation_source=saved_report`. An interrupted final evaluation leaves a
+started receipt. Retire that holdout and start a new independent experiment.
+A failed validation never starts the test. The lower-level manifest runner
+has no collection receipt. Use the collection command for recorded trials.
+
+Read the per-device results alongside image counts and the count of distinct
+specimens with every view correct. An unknown specimen counts as correct only
+when all its views are rejected. Device numbers follow sorted normalised
+identifiers. No individual device ID appears in this test breakdown. Keep
+the entire collection, including evaluation reports, private. Local receipts
+detect accidental reuse within one collection. They cannot prevent deliberate
+replacement, deletion or reuse of the same data in a separate collection.
