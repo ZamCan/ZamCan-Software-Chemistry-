@@ -28,6 +28,8 @@ zcm-perception-mcp = "zcm.perception_mcp:main"
 zcm-device = "zcm.perception_device:main"
 zcm-observation = "zcm.perception_bridge:main"
 zcm-train-appearance = "zcm.perception_training:main"
+zcm-collect-pilot = "zcm.pilot_collection:main"
+zcm-calibration-session = "zcm.calibration_session:main"
 
 [tool.setuptools.package-data]
 scm = ["sheet_catalog.json", "sheet_network.json"]
