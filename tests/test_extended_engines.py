@@ -26,7 +26,9 @@ def test_material_balance():
     assert r.balanced
 
 def test_scientific_input_validation():
-    assert not finite_number(float('nan'),'temperature')
+    issues = finite_number(float('nan'),'temperature')
+    assert len(issues) == 1 and issues[0].code == 'not_finite_number'
+    assert not finite_number(298.15,'temperature')
     assert validate_unique(['H2','O2']).valid is True
     assert not validate_unique(['H2','H2']).valid
 
