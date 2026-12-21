@@ -389,11 +389,17 @@ def object_hypothesis(label, observed_features, *, source="human_annotation"):
             "limitation":"Label supplied, not visually identified by this function. Hidden structure, composition and origin are unproven."}
 
 
+def rectified_plane_measurement(**kwargs):
+    from .perception_calibration import rectified_plane_measurement as measure
+    return measure(**kwargs)
+
+
 OPERATIONS={
     "length_2d":length_2d,"circle_2d":circle_2d,"rectangle_2d":rectangle_2d,
     "distance_3d":distance_3d,"ideal_geometry":ideal_geometry,"image_colour":image_colour,
     "image_outline":image_outline,"acoustic":acoustic,"motion_track":motion_track,
     "sensor_summary":sensor_summary,"object_hypothesis":object_hypothesis,
+    "rectified_plane_measurement":rectified_plane_measurement,
 }
 
 
@@ -430,7 +436,7 @@ def capabilities():
     np=importlib.util.find_spec("numpy") is not None
     pil=importlib.util.find_spec("PIL") is not None
     return {"operations":{k:{"available":np and pil if k.startswith("image_") else
-                np if k in ("circle_2d","acoustic") else True} for k in OPERATIONS},
+                np if k in ("circle_2d","acoustic","rectified_plane_measurement") else True} for k in OPERATIONS},
             "capture":{"camera":False,"microphone":False,"depth":False,"external_instruments":False},
             "recognition":{"geometry":np and pil,"semantic_object_model":False,"speech_model":False},
             "note":"Capture adapters supply measurements. This module does not access device hardware."}
