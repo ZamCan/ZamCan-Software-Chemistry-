@@ -22,6 +22,7 @@ class MCPTests(unittest.TestCase):
                     capabilities=await session.call_tool("perception_capabilities",{})
                     self.assertFalse(capabilities.isError)
                     self.assertFalse(capabilities.structuredContent["capture"]["camera"])
+                    self.assertIn("rectified_plane_measurement",capabilities.structuredContent["operations"])
                     args={"operation":"length_2d","payload":{"a":[0,0],"b":[3,4]},"mode":"professional"}
                     result=await session.call_tool("scientific_perception",args)
                     self.assertFalse(result.isError)
@@ -30,7 +31,9 @@ class MCPTests(unittest.TestCase):
                     args["mode"]="exam_practice"
                     denied=await session.call_tool("scientific_perception",args)
                     self.assertEqual(denied.structuredContent["status"],"restricted")
-        asyncio.run(asyncio.wait_for(check(),timeout=30))
+        
+        # Keep a hard deadline, including subprocess startup and teardown on slow CI.
+        asyncio.run(asyncio.wait_for(check(),timeout=90))
 
 
 if __name__=="__main__":
