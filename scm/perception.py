@@ -394,12 +394,23 @@ def rectified_plane_measurement(**kwargs):
     return measure(**kwargs)
 
 
+def multiview_measurement(**kwargs):
+    from .perception_spatial import multiview_measurement as measure
+    return measure(**kwargs)
+
+
+def recognize_image(**kwargs):
+    from .perception_recognition import recognize_image as recognize
+    return recognize(**kwargs)
+
+
 OPERATIONS={
     "length_2d":length_2d,"circle_2d":circle_2d,"rectangle_2d":rectangle_2d,
     "distance_3d":distance_3d,"ideal_geometry":ideal_geometry,"image_colour":image_colour,
     "image_outline":image_outline,"acoustic":acoustic,"motion_track":motion_track,
     "sensor_summary":sensor_summary,"object_hypothesis":object_hypothesis,
     "rectified_plane_measurement":rectified_plane_measurement,
+    "multiview_measurement":multiview_measurement,"recognize_image":recognize_image,
 }
 
 
@@ -415,7 +426,7 @@ def perceive(operation, payload, *, mode):
         return {"status":"restricted","reason":"Sensory computation is disabled in exam practice."}
     if not isinstance(operation,str) or operation not in OPERATIONS or not isinstance(payload,dict):
         raise ValueError("Unsupported perception operation or payload")
-    if mode=="learning" and operation in ("object_hypothesis","ideal_geometry"):
+    if mode=="learning" and operation in ("object_hypothesis","ideal_geometry","recognize_image"):
         return {"status":"restricted","reason":"Record observations and derive the conclusion yourself."}
     data=dict(payload)
     if "scale" in data and data["scale"] is not None:
@@ -435,8 +446,8 @@ def capabilities():
     import importlib.util
     np=importlib.util.find_spec("numpy") is not None
     pil=importlib.util.find_spec("PIL") is not None
-    return {"operations":{k:{"available":np and pil if k.startswith("image_") else
-                np if k in ("circle_2d","acoustic","rectified_plane_measurement") else True} for k in OPERATIONS},
+    return {"operations":{k:{"available":np and pil if k.startswith("image_") or k=="recognize_image" else
+                np if k in ("circle_2d","acoustic","rectified_plane_measurement","multiview_measurement") else True} for k in OPERATIONS},
             "capture":{"camera":False,"microphone":False,"depth":False,"external_instruments":False},
-            "recognition":{"geometry":np and pil,"semantic_object_model":False,"speech_model":False},
+            "recognition":{"geometry":np and pil,"semantic_object_model":False,"appearance_model_interface":np and pil,"speech_model":False},
             "note":"Capture adapters supply measurements. This module does not access device hardware."}
