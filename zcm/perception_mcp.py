@@ -23,7 +23,7 @@ def create_server():
     def scientific_perception(
         operation: Literal["length_2d","circle_2d","rectangle_2d","distance_3d","ideal_geometry",
                            "image_colour","image_outline","acoustic","motion_track","sensor_summary",
-                           "object_hypothesis"],
+                           "object_hypothesis","rectified_plane_measurement"],
         payload: dict[str, Any],
         mode: Literal["learning","professional","exam_practice"],
     ) -> dict[str, Any]:
