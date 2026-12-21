@@ -124,13 +124,13 @@ CameraX/ARCore, AVFoundation/ARKit and BLE adapters remain future work.
 ## Device integration roadmap / evidence status
 
 * Tested in this development run: NumPy, Pillow, and MCP v1 stdio transport;
-  synthetic geometry, image, sound, motion and validation fixtures. A full
-  project checkout was unavailable, so the existing complete regression suite
-  and application integration still require CI.
+  synthetic geometry, image, sound, motion and validation fixtures. Stage 2
+  passed both full GitHub workflows (656 tests plus 10 subtests with optional
+  perception dependencies). Stage 3 changes require a fresh CI run.
 * Android CameraX / ARCore capture, iOS AVFoundation / ARKit, external
   Bluetooth/USB instruments, native camera calibration UI, native microphone capture, subject
-  tracking, lens distortion correction, learned recognition and 3D
-  reconstruction are not implemented here. Device adapters can supply image
+  tracking, lens distortion correction, automatic correspondence/pose estimation
+  and independently validated semantic recognition remain outstanding. Device adapters can supply image
   bytes, intrinsics, depths, timestamped points and samples to these interfaces.
 * No real images of chemical unknowns, biological specimens, physical objects,
   or lab apparatus were used as ground truth. The current object knowledge
@@ -151,3 +151,92 @@ References: NIST uncertainty glossary
 (https://pml.nist.gov/cuu/Uncertainty/glossary.html); official MCP Python SDK
 (https://py.sdk.modelcontextprotocol.io/). These inform design; they do not
 certify the implementation.
+
+## Stage 3: spatial reconstruction and appearance recognition
+
+The common operation `multiview_measurement` reconstructs matched 3D points
+from two to eight calibrated views using least-squares ray intersection and
+checks distinct camera centres, proper rotations, positive depth, parallax,
+and reprojection. The caller supplies metric world-to-camera poses, verified
+undistorted pixels, correspondence order and a common static scene. This is
+not automatic structure-from-motion, AR tracking, metric pose estimation, or
+full mesh reconstruction.
+
+Each view has `view_id`, `intrinsics: {fx,fy,cx,cy}`,
+`rotation_world_to_camera` (3x3), `translation_mm` (3 entries), and
+`pixels` (matching ordered [x,y] pairs, at most 256 per view).
+Payload also includes `geometry` ("points", "length", or "sample_bounds"),
+`calibration_id`, and `geometry_verified: true`. Optional
+`min_parallax_deg` (default 1) and `max_reprojection_error_px` (default 2)
+control rejection. Bounds describe sampled points only. An inconsistent track
+blocks aggregate measurement. Measurement uncertainty remains unevaluated.
+References for related triangulation concepts: OpenCV documentation
+(https://docs.opencv.org/doc/doxygen/html/d0/dbd/group__triangulation.html).
+
+### Local image model training
+
+`scm.perception_recognition.train_appearance_model` fits a lightweight
+fixed-size appearance descriptor and class centroids. This is a real trainable
+algorithm, but not a pretrained object detector. The host may invoke
+`ZCMClient.train_appearance_model` or feed an authorized JSON manifest to:
+
+    zcm-train-appearance --confirm-authorized-data < manifest.json > model-result.json
+
+Manifest: `training` and `validation` arrays, at most 128 total images,
+with optional positive `max_distance` and `min_margin`. Each record has:
+
+- `label`: known class string (or null for held-out unknown negatives);
+- `specimen_id`: physical object or collection-session group, disjoint splits;
+- `image_base64`: opaque PNG/JPEG;
+- `rights_reference`: source license or consent record identifier;
+- `data_kind`: real or synthetic.
+
+At least two independent training groups per class, at least two classes,
+held-out examples of every known class, and held-out unknown negatives are
+required. Exact duplicate decoded images, split overlap and conflicting
+labels are rejected. Use independent physical specimens and sessions, devices,
+lighting and backgrounds. Rights/group metadata is supplied, not authenticated.
+Near duplicates can bypass exact pixel checks; independently review splits.
+The immutable thresholds must be selected before using the validation split.
+If changing them after examining results, collect fresh independent validation
+data. Reference: scikit-learn data leakage guidance
+(https://scikit-learn.org/stable/common_pitfalls.html).
+
+The `recognize_image` operation takes `image_base64` and the exported
+`model` object. An unpassed declared validation or ambiguous/distant match
+abstains. Result distance and margin are not probabilities. Synthetic or
+mixed-model candidates are explicitly labelled synthetic demos. The model
+metadata is untrusted; not an authenticated validation certificate.
+Recognition is disabled in learning/exam practice mode. Actual material,
+specimen species, chemical identity or geographical origin must never be
+inferred solely from appearance. No real laboratory dataset is bundled and
+no genuine environmental accuracy is claimed.
+
+### Portable calculator/device boundary
+
+Native hosts can share the same Python engine through `ZCMClient.analyze_observation`
+or `zcm-observation --mode professional` (one bounded JSON request via stdin,
+JSON result via stdout; no network or direct hardware access). The host—not
+the payload—must enforce operating mode and real OS consent. Example:
+
+```json
+{
+  "schema": "zcm.observation.v1",
+  "request_id": "measurement-001",
+  "operation": "length_2d",
+  "payload": {"a": [0,0], "b": [3,4]},
+  "observation": {
+    "source": "camera",
+    "device_id": "local-device",
+    "timestamp_ns": 1234567,
+    "user_authorized": true
+  }
+}
+```
+
+The result is 5 pixels, not mm. This is a portable SDK/JSON contract, not an
+Android CameraX, ARCore, Flutter or iOS capture implementation. Native hosts
+must convert poses to the declared convention and millimetres; must verify
+registration, timestamp clock domain and capture permissions themselves; and
+must not send sensor data in exam practice. Device binding and real hardware
+acceptance remain explicit release gates.
