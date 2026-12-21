@@ -23,6 +23,8 @@ class MCPTests(unittest.TestCase):
                     self.assertFalse(capabilities.isError)
                     self.assertFalse(capabilities.structuredContent["capture"]["camera"])
                     self.assertIn("rectified_plane_measurement",capabilities.structuredContent["operations"])
+                    self.assertIn("multiview_measurement",capabilities.structuredContent["operations"])
+                    self.assertIn("recognize_image",capabilities.structuredContent["operations"])
                     args={"operation":"length_2d","payload":{"a":[0,0],"b":[3,4]},"mode":"professional"}
                     result=await session.call_tool("scientific_perception",args)
                     self.assertFalse(result.isError)
