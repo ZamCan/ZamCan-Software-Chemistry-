@@ -73,7 +73,7 @@ def preflight(root, records):
         hashes.add(digest)
         import io
         with Image.open(io.BytesIO(raw)) as image:
-            if image.format not in {"PNG", "JPEG"} or image.width * image.height > 2_000_000 or image.n_frames != 1:
+            if image.format not in {"PNG", "JPEG"} or image.width * image.height > 2_000_000 or getattr(image, "n_frames", 1) != 1:
                 raise ValueError("Only bounded single-frame JPEG/PNG images accepted")
             rgb = ImageOps.exif_transpose(image).convert("RGB")
             decoded = hashlib.sha256(str(rgb.size).encode() + rgb.tobytes()).hexdigest()
