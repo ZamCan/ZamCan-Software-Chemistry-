@@ -26,6 +26,8 @@ pythonpath = ["research/runtime"]
 zcm = "zcm.cli:main"
 zcm-perception-mcp = "zcm.perception_mcp:main"
 zcm-device = "zcm.perception_device:main"
+zcm-observation = "zcm.perception_bridge:main"
+zcm-train-appearance = "zcm.perception_training:main"
 
 [tool.setuptools.package-data]
 scm = ["sheet_catalog.json", "sheet_network.json"]
