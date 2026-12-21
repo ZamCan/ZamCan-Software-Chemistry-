@@ -55,3 +55,18 @@ absolute error plus supplied reference uncertainty to tolerance.
 This summarizes bias, worst guarded error, repeatability and rejection rate.
 A pass is only for the declared pilot protocol; do not use as ISO/IEC 17025
 certification, device calibration certificate or examination approval.
+
+## Executable training and held-out evaluation
+
+For a preselected bounded pilot (at most 128 total records, 24 MB raw
+image bytes), the local training wrapper reruns intake and validates file
+digests before fitting, then fits only the training partition, applies the
+declared thresholds to validation, and evaluates the locked model against
+the untouched test partition:
+
+    python -m zcm.real_data_train ./private-data ./manifest.json --confirm-authorized-data
+
+It reports known per-class precision, recall, errors and abstentions and
+unknown acceptance counts; model output is suppressed when validation or
+independent testing fails. Thresholds must be set before test exposure.
+Passing is an experimental candidate, not a production decision.
