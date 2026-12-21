@@ -12,6 +12,7 @@ requires-python = ">=3.11"
 [project.optional-dependencies]
 perception = ["numpy>=1.24,<3", "Pillow>=10,<14"]
 perception-mcp = ["mcp>=1.20,<2", "numpy>=1.24,<3", "Pillow>=10,<14"]
+perception-device = ["numpy>=1.24,<3", "Pillow>=10,<14", "opencv-python>=4.8,<5", "sounddevice>=0.4,<1"]
 
 [tool.setuptools.packages.find]
 include = ["scm*", "lcm*", "zcm*", "knowledge*"]
@@ -24,6 +25,7 @@ pythonpath = ["research/runtime"]
 [project.scripts]
 zcm = "zcm.cli:main"
 zcm-perception-mcp = "zcm.perception_mcp:main"
+zcm-device = "zcm.perception_device:main"
 
 [tool.setuptools.package-data]
 scm = ["sheet_catalog.json", "sheet_network.json"]
