@@ -11,3 +11,13 @@ class ZCMClient:
 
     def perception_capabilities(self):
         return capabilities()
+
+    def analyze_observation(self, request, *, mode):
+        """Analyze a host-authorized observation through the portable boundary."""
+        from .perception_bridge import analyze_observation
+        return analyze_observation(request, mode=mode)
+
+    def train_appearance_model(self, training, validation, **thresholds):
+        """Fit experimental prototypes from caller-authorized labeled images."""
+        from scm.perception_recognition import train_appearance_model
+        return train_appearance_model(training, validation, **thresholds)
