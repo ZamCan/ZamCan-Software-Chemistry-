@@ -89,6 +89,38 @@ selected application policy, not a secure examination lock or NECTA approval.
 An independently authorized supervised calculator app must enforce its own
 mode and disable unauthorized features.
 
+## Stage 2: perspective correction and local desktop device adapters
+
+Use the same SDK, CLI or MCP operation interface with operation
+`rectified_plane_measurement`. Supply the four ordered pixel corners of a
+known rectangular reference (corresponding to (0,0),(w,0),(w,h),(0,h) in mm),
+`reference_size_mm` = [w,h], an independent interior `check_pixel` and
+`check_mm` correspondence, `points_px`, `geometry` (length, circle, rectangle),
+`geometry_verified` = true, `reference_id`, and a positive
+`max_check_error_mm`. The homography is fitted only to the four corners.
+An inconsistent check, nonconvex/degenerate reference, or extrapolation is
+rejected. Check residual is **not** an uncertainty budget. Use undistorted
+coordinates and independently establish coplanarity; a planar model cannot
+recover height/depth or compensate for an unverified lens.
+
+Desktop adapters are optional: `python -m pip install -e ".[perception-device]"`.
+An operating-system camera/microphone and permissions are required; PortAudio
+may require system installation. Example commands (local user consent required):
+
+    zcm-device --mode professional --consent camera-colour --roi 10 10 50 50
+    zcm-device --mode learning --consent microphone-spectrum --seconds 1 --rate 16000
+
+The device SDK opens a selected local numeric device only, takes one frame or
+a bounded sound sample, releases the device, and returns in-memory observations.
+The CLI prints derived results, not the camera image or waveform. It does not
+record continuously or upload anything. OpenCV and sounddevice are optional
+real capture backends, not available in the local engineering environment used
+for testing. Adapter lifecycle, data decoding, consent, and failure handling
+are exercised through mocked devices and real synthetic PCM WAV bytes. No
+physical capture accuracy or latency has been measured. MCP remains analysis-only.
+Use the native calculator host to obtain real OS permissions and supply data;
+CameraX/ARCore, AVFoundation/ARKit and BLE adapters remain future work.
+
 ## Device integration roadmap / evidence status
 
 * Tested in this development run: NumPy, Pillow, and MCP v1 stdio transport;
@@ -96,8 +128,8 @@ mode and disable unauthorized features.
   project checkout was unavailable, so the existing complete regression suite
   and application integration still require CI.
 * Android CameraX / ARCore capture, iOS AVFoundation / ARKit, external
-  Bluetooth/USB instruments, camera calibration UI, microphone capture, subject
-  tracking, OpenCV perspective correction, learned recognition and 3D
+  Bluetooth/USB instruments, native camera calibration UI, native microphone capture, subject
+  tracking, lens distortion correction, learned recognition and 3D
   reconstruction are not implemented here. Device adapters can supply image
   bytes, intrinsics, depths, timestamped points and samples to these interfaces.
 * No real images of chemical unknowns, biological specimens, physical objects,
